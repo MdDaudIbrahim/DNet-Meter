@@ -23,9 +23,13 @@ Classic tools like NetSpeedMonitor stopped working reliably on modern Windows 10
 
 ## Screenshots
 
-**Taskbar Widget (docked beside the system tray)**
+**Taskbar Widget — Transparent Mode (Docked Beside System Tray)**
 
-![Taskbar widget](assets/screenshot_taskbar_widget.png)
+![Taskbar widget transparent](assets/screenshot_taskbar_transparent.png)
+
+**Taskbar Widget — Card Mode**
+
+![Taskbar widget card](assets/screenshot_taskbar_widget.png)
 
 **Live Monitor & 60-Second Traffic Graph**
 
