@@ -1,0 +1,7 @@
+# Runtime dependencies
+PyQt6>=6.6.0
+psutil>=5.9.0
+
+# Optional: needed only to package .exe binaries or regenerate icons
+# pyinstaller>=6.0.0
+# Pillow>=10.0.0

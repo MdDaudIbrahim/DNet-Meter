@@ -1,40 +1,34 @@
-# =====================================================================
-# Git Ignore - Keep Python Source Code Private
-# Only README.md and assets/ will be uploaded to GitHub
-# =====================================================================
-
-# Python source code
-*.py
-*.spec
-*.pyc
+# Python bytecode and caches
 __pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
 
-# Configuration & local usage data
+# Virtual environments
+.venv/
+venv/
+
+# Local runtime state & logs
 config.json
 data_usage.json
 run_log.txt
 
-# Local setup and launch scripts
-install.bat
-install.ps1
-run.bat
-
-# Build and release binaries
-# (Distribute these via GitHub Releases tab instead of git commits)
+# PyInstaller build artifacts (distributed via GitHub Releases)
 build/
 dist/
+*.spec
 *.rar
 *.zip
 *.7z
 
-# App icons in root (assets/icon.png is tracked for README)
-app_icon.ico
+# Redundant / raw icon exports (assets/icon.png and app_icon.ico are tracked)
 app_icon.png
 dnetmeter_icon.ico
 dnetmeter_icon.png
 
-# IDE and temporary agent folders
-.agents/
+# Editor and local scratch files
 .vscode/
 .idea/
+.agents/
 scratch/
+scratch_*.py

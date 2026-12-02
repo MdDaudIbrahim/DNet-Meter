@@ -1,127 +1,110 @@
 <p align="center">
-  <img src="assets/icon.png" width="128" height="128" alt="DNet Meter Logo" />
+  <img src="assets/icon.png" width="112" height="112" alt="DNet Meter icon" />
 </p>
 
-<h1 align="center">⚡ DNet Meter for Windows</h1>
+<h1 align="center">DNet Meter</h1>
 
 <p align="center">
-  <b>A modern, high-precision, real-time Internet speed monitor & bandwidth tracker docked seamlessly on your Windows taskbar.</b><br>
-  <i>Permanent, lightweight freeware designed as the premier alternative to DU Meter & NetSpeedMonitor.</i>
+  A lightweight Windows 10/11 taskbar network speed monitor and traffic tracker built with Python, PyQt6, psutil, and Win32 APIs.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Support" />
-  <img src="https://img.shields.io/badge/Version-v2.5.0-success?style=for-the-badge" alt="Version 2.5.0" />
-  <img src="https://img.shields.io/badge/License-Freeware-blueviolet?style=for-the-badge" alt="Freeware License" />
-  <img src="https://img.shields.io/badge/Architecture-x64-orange?style=for-the-badge" alt="x64 Architecture" />
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=flat-square" alt="Windows 10/11" />
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square" alt="Python 3.11+" />
+  <img src="https://img.shields.io/badge/UI-PyQt6-41CD52?style=flat-square" alt="PyQt6" />
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" />
 </p>
 
 ---
 
-## 📥 Download DNet Meter
+## Why I Built This
 
-Get the latest pre-compiled binaries directly from the **[GitHub Releases Tab](https://github.com/MdDaudIbrahim/DNet-Meter/releases/latest)**:
+Classic tools like NetSpeedMonitor stopped working reliably on modern Windows 10/11 builds, while many newer alternatives are either paid or heavy. DNet Meter is a small, offline desktop utility that docks a live download/upload readout directly onto the Windows taskbar and records daily, monthly, and all-time bandwidth usage locally.
 
-| Edition | Description | Download Link |
-| :--- | :--- | :--- |
-| **🚀 Windows Setup Wizard** | Full installer with Start Menu shortcuts & uninstaller | [**Download DNet_Meter_Setup.exe**](https://github.com/MdDaudIbrahim/DNet-Meter/releases/latest) |
+## Screenshots
 
-> [!TIP]
-> **No dependencies or Python required!** Both editions are self-contained Windows native executables that run out-of-the-box on Windows 10 and Windows 11.
+**Taskbar Widget (docked beside the system tray)**
 
----
+![Taskbar widget](assets/screenshot_taskbar_widget.png)
 
-## 🖼️ Application Showcase
+**Live Monitor & 60-Second Traffic Graph**
 
-<p align="center">
-  <b>Live Bandwidth Monitor & 60-Second Real-Time Dual Waveform</b><br>
-  <img src="assets/screenshot_live_monitor.png" width="800" alt="Live Monitor & Waveform Graph" />
-</p>
+![Live monitor](assets/screenshot_live_monitor.png)
 
-<br>
+**Traffic Analytics**
 
-<p align="center">
-  <b>Comprehensive Data Traffic Analytics & Daily/Monthly Quota Tracking</b><br>
-  <img src="assets/screenshot_analytics.png" width="800" alt="Data Traffic Analytics" />
-</p>
+![Traffic analytics](assets/screenshot_analytics.png)
 
-<br>
+**Settings**
 
-<p align="center">
-  <b>Full Customization, Glassmorphic Themes & Smart Fullscreen Auto-Hide</b><br>
-  <img src="assets/screenshot_settings.png" width="800" alt="Settings & Customization" />
-</p>
+![Settings](assets/screenshot_settings.png)
 
-<br>
+## Features
 
-<p align="center">
-  <b>Minimalist, Non-Intrusive Taskbar Widget (Sits Beside System Tray)</b><br>
-  <img src="assets/screenshot_taskbar_widget.png" alt="Taskbar Widget" />
-</p>
-<p align="center">
-  <b>Minimalist, Transparent Taskbar Widget (Sits Beside System Tray)</b><br>
-  <img src="https://github.com/user-attachments/assets/a7f4b0a8-a76d-4b0c-b4fe-44e881fbef8c" />
-</p>
+- **Overlap-free taskbar docking**: On Windows 10, reserves space inside `ReBarWindow32` / `MSTaskSwWClass` so open taskbar buttons stop before the speed readout and never slide underneath it (restoring the full taskbar width on hide, undock, or exit). On Windows 11, docks cleanly to the left of `TrayNotifyWnd`.
+- **DPI & multi-monitor aware**: Scales widget dimensions from `QFontMetrics` and converts physical Win32 screen rectangles using the primary display's device pixel ratio. Floating positions are validated across all connected monitors.
+- **Fullscreen & auto-hide awareness**: Automatically hides the widget when a foreground application enters fullscreen on the same monitor, or when an auto-hide taskbar slides off-screen.
+- **Light & dark taskbar adaptation**: Reads `SystemUsesLightTheme` from the Windows registry so transparent mode stays legible on both dark and light taskbars.
+- **Live dashboard & traffic history**: 60-second area waveform chart with hover crosshair tooltips and rolling averages, 7-day daily usage bar chart, per-adapter filtering, Bytes/sec (`KB/s`, `MB/s`) vs Bits/sec (`kbps`, `Mbps`) toggle, theme switcher (`Dark Glass`, `Midnight Blue`, `AMOLED Black`, `Cyberpunk`), and optional monthly quota bar.
+- **Local persistence**: Stores settings and daily/monthly/all-time traffic totals using atomic JSON writes, with optional `HKCU\...\Run` Windows startup integration.
 
+## Download
 
-### 📌 1. Native Windows Taskbar Integration
-- **Docked Perfectly**: Sits right on your Windows taskbar next to the notification area (`^`) chevron icon.
-- **Unlockable & Draggable**: Easily drag the widget anywhere across multi-monitor setups.
-- **Auto-Coordinate Memory**: Remembers its exact screen coordinates across reboots.
+Pre-built Windows x64 installer is available on the [Releases](https://github.com/MdDaudIbrahim/DNet-Meter/releases/latest) page:
 
-### 🎬 2. Smart Fullscreen Auto-Hide
-- **Zero Distraction While Watching**: Automatically detects when YouTube, VLC, Netflix, or video games enter full-screen mode and gracefully hides the widget.
-- **Instant Restore**: Reappears automatically as soon as you exit full-screen mode.
+- `DNet_Meter_Setup.exe` — Windows setup wizard with Start Menu/Desktop shortcuts and standard Apps & features uninstaller.
 
-### 🎨 3. 100% Seamless Transparency & Themes
-- **Seamless Style**: 100% transparent background with zero dark boxes or borders for a native Windows aesthetic.
-- **Glassmorphic Themes**: Choose from Dark Glass, Midnight Blue, AMOLED Black, or Cyberpunk Neon.
-- **Custom Font Color & Sparkline**: Color-coded live download (`▼`) and upload (`▲`) speed indicators with live mini-histograms.
+## Running from Source
 
-### ⚡ 4. High-Precision Bandwidth Tracking
-- **Sub-Second Accuracy**: Real-time traffic accounting refreshed dynamically every 1 second.
-- **Flexible Units**: Toggle instantly between **Bytes/sec** (`KB/s`, `MB/s`) and **Bits/sec** (`Kbps`, `Mbps`).
-- **Adapter Targeting**: Monitor all network cards combined, or isolate specific **Wi-Fi** / **Ethernet** connections.
+Requires Windows 10 or 11 and Python 3.11+.
 
-### 📊 5. Persistent Traffic Quotas & Analytics
-- **Historical Accounting**: Tracks **Today's**, **Yesterday's**, **This Month's**, and **All-Time** data usage.
-- **Survives Shutdowns**: Usage statistics are preserved across system reboots.
-- **One-Click Reset**: Safely reset counters anytime from the dashboard.
+```bash
+git clone https://github.com/MdDaudIbrahim/DNet-Meter.git
+cd DNet-Meter
+pip install -r requirements.txt
+python main.py
+```
 
-### 🚀 6. Windows Startup Integration
-- **Boot with Windows**: One-click autostart option integrated via the standard Windows registry (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`).
-- **Ultra-Lightweight**: Uses Win32 Native APIs consuming less than **0.1% CPU** and negligible memory.
+### Running Tests
 
----
+```bash
+python -m unittest discover -s tests -v
+```
 
-## 🕹️ Controls & Shortcuts
+### Building Executables
 
-| Action | Result |
+```bash
+pip install pyinstaller Pillow
+python build_exe.py        # produces dist/DNetMeter.exe
+python build_installer.py  # produces dist/DNet_Meter_Setup.exe
+```
+
+## Project Structure
+
+```text
+├── main.py              # Single-instance mutex, Qt lifecycle, and background polling thread
+├── win32_taskbar.py     # Win32 Shell_TrayWnd / ReBarWindow32 docking, fullscreen & theme checks
+├── taskbar_widget.py    # Frameless PyQt6 taskbar readout, dragging, and context menu
+├── dashboard.py         # Analytics dashboard, 60-second waveform graph, and settings UI
+├── tray_icon.py         # Native QSystemTrayIcon with live speed tooltip
+├── net_monitor.py       # Thread-safe psutil bandwidth sampler and atomic usage storage
+├── config_manager.py    # Config persistence, theme palettes, and HKCU startup registration
+├── paths.py             # Frozen/source resource lookup and writable data directory fallback
+├── installer_gui.py     # PyQt6 Windows setup wizard and uninstaller generator
+├── build_exe.py         # PyInstaller build script for standalone executable
+├── build_installer.py   # PyInstaller build script for the setup wizard
+└── tests/
+    └── test_core.py     # Unit tests for docking math, traffic monitor, config, and UI smoke checks
+```
+
+## Controls
+
+| Input | Action |
 | :--- | :--- |
-| **Left Click + Drag** | Drag widget anywhere on the taskbar or desktop |
-| **Double Click (Widget)** | Open the **Dashboard & Live Analytics** window |
-| **Right Click (Widget)** | Open quick context menu (Themes, Snap to Taskbar, Lock Position, Settings, Exit) |
-| **System Tray Icon** | View live upload/download in hover tooltip, toggle widget visibility, or open menu |
+| **Double-click widget / tray icon** | Open the dashboard window |
+| **Right-click widget** | Quick menu (Dock, Lock position, Units, Transparency, Monochrome, Startup, Exit) |
+| **Left-click + drag** | Undock and move the widget anywhere on any monitor |
 
----
+## License
 
-## 💻 System Requirements
-
-- **Operating System**: Windows 11 / Windows 10 (64-bit)
-- **Processor**: Any modern x64 processor (Intel / AMD)
-- **RAM**: ~30 MB free RAM
-- **Disk Space**: ~80 MB for complete installation
-
----
-
-## 🛡️ Privacy & Security
-
-- **100% Offline & Private**: DNet Meter runs entirely on your local machine.
-- **Zero Telemetry**: No analytics, tracking, or outbound internet connections of any kind.
-- **Non-Destructive**: Never hooks or intercepts network packets; uses standard Windows performance counters.
-
----
-
-<p align="center">
-  <sub>Developed with ❤️ for power users who want a clean, fast, and permanent internet speed meter.</sub>
-</p>
+MIT — see [LICENSE](LICENSE).
